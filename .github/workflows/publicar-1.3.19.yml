@@ -1,0 +1,31 @@
+name: Publicar MelhoBolso 1.3.19
+
+on:
+  push:
+    branches:
+      - release/v1.3.19
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'Melhinho/MelhoBolso-Releases' && github.ref == 'refs/heads/release/v1.3.19'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Conferir APK assinado preparado para distribuição
+        run: |
+          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Melhinho/MelhoBolso-Releases/${GITHUB_SHA}/MelhoBolso-1.3.19.apk" --output MelhoBolso-1.3.19.apk
+          echo 'e2a08342cdbd2e40d627856f4d38a6f9b688db3f496e4467b7682284e20c8b2c  MelhoBolso-1.3.19.apk' | sha256sum --check
+      - name: Criar Release estável com o APK conferido
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.3.19 MelhoBolso-1.3.19.apk \
+            --repo Melhinho/MelhoBolso-Releases \
+            --target "$GITHUB_SHA" \
+            --title 'MelhoBolso 1.3.19' \
+            --notes $'• Novo pop-up centralizado de saída da conta.\n• Aviso de novas versões do MelhoBolso e consulta manual em Configurações → Sobre.\n• APK assinado com o certificado original.' \
+            --latest
