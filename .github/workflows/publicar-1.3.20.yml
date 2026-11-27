@@ -1,0 +1,31 @@
+name: Publicar MelhoBolso 1.3.20
+
+on:
+  push:
+    branches:
+      - release/v1.3.20
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'Melhinho/MelhoBolso-Releases' && github.ref == 'refs/heads/release/v1.3.20'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Conferir APK assinado preparado para distribuição
+        run: |
+          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Melhinho/MelhoBolso-Releases/${GITHUB_SHA}/MelhoBolso-1.3.20.apk" --output MelhoBolso-1.3.20.apk
+          echo '6302bc6b62348eed9ff55227d4bd692f320bb1343a58aba8215caa9e0b37437f  MelhoBolso-1.3.20.apk' | sha256sum --check
+      - name: Criar Release estável com o APK conferido
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.3.20 MelhoBolso-1.3.20.apk \
+            --repo Melhinho/MelhoBolso-Releases \
+            --target "$GITHUB_SHA" \
+            --title 'MelhoBolso 1.3.20' \
+            --notes $'• Captura de notificações bancárias desativada e serviço de leitura removido do aplicativo.\n• Opção de captura permanece visível, porém desabilitada.\n• Lembretes próprios, lançamentos financeiros, login e backups preservados.' \
+            --latest
