@@ -1,10 +1,10 @@
 {
   "package": "br.com.redfinancas",
-  "version": "1.3.29",
-  "versionCode": 47,
+  "version": "1.3.30",
+  "versionCode": 48,
   "stable": true,
   "draft": false,
   "prerelease": false,
-  "releaseUrl": "https://github.com/Melhinho/MelhoBolso-Releases/releases/tag/v1.3.29",
-  "summary": "Valores dos Gr\u00e1ficos alinhados \u00e0 direita e Streaming incorporado a Assinaturas. Seus lan\u00e7amentos, or\u00e7amentos e assinaturas cadastradas s\u00e3o migrados automaticamente."
+  "releaseUrl": "https://github.com/Melhinho/MelhoBolso-Releases/releases/tag/v1.3.30",
+  "summary": "Corre\u00e7\u00f5es de bugs visuais."
 }
