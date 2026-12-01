@@ -1,10 +1,10 @@
 {
   "package": "br.com.redfinancas",
-  "version": "1.3.30",
-  "versionCode": 48,
+  "version": "1.3.31",
+  "versionCode": 49,
   "stable": true,
   "draft": false,
   "prerelease": false,
-  "releaseUrl": "https://github.com/Melhinho/MelhoBolso-Releases/releases/tag/v1.3.30",
-  "summary": "Corre\u00e7\u00f5es de bugs visuais."
+  "releaseUrl": "https://github.com/Melhinho/MelhoBolso-Releases/releases/tag/v1.3.31",
+  "summary": "Agora você pode repetir os limites do Planejamento Mensal nos meses seguintes."
 }
