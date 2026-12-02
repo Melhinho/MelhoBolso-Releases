@@ -1,0 +1,31 @@
+name: Publicar MelhoBolso 1.3.33
+
+on:
+  push:
+    branches:
+      - release/v1.3.33
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'Melhinho/MelhoBolso-Releases' && github.ref == 'refs/heads/release/v1.3.33'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Conferir APK para distribuição
+        run: |
+          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Melhinho/MelhoBolso-Releases/${GITHUB_SHA}/MelhoBolso-1.3.33.apk" --output MelhoBolso-1.3.33.apk
+          echo '24f5f6d1074573a184a80f1764453cd95b3dc6af48cd4b479f7a37f345f9d570  MelhoBolso-1.3.33.apk' | sha256sum --check
+      - name: Criar Release estável
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.3.33 MelhoBolso-1.3.33.apk \
+            --repo Melhinho/MelhoBolso-Releases \
+            --target "$GITHUB_SHA" \
+            --title 'MelhoBolso 1.3.33' \
+            --notes 'Melhorias no registro de cobranças de assinaturas e na organização das despesas por data.' \
+            --latest
